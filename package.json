@@ -1,0 +1,13 @@
+{
+  "name": "lantern-night",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A four-player climbing card game for one human and three bots. No build step, no dependencies.",
+  "scripts": {
+    "start": "python3 -m http.server 8080",
+    "test": "node --test tests/*.test.js",
+    "soak": "node tools/soak.js",
+    "arena": "node tools/arena.js"
+  }
+}
