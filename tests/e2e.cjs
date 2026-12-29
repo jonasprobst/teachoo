@@ -89,10 +89,11 @@ const check = (ok, text) => { if (!ok) { problems.push(text); console.log('PROBL
         if (!reloaded) {
           // the saved game must come back after a reload
           reloaded = true;
+          const saved = JSON.stringify(await state());
           await page.reload();
           await tap('[data-do=continue]');
-          const again = await state();
-          check(JSON.stringify(again) === JSON.stringify(s), 'reload lost the game');
+          const again = JSON.stringify(await state());
+          check(again === saved, `reload changed the game: ${saved} -> ${again}`);
         }
         await tap('[data-do=next]');
       } else if (await has('[data-do=grandNo]')) { await shot('grand'); await tap('[data-do=grandNo]'); }

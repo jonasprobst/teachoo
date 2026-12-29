@@ -59,6 +59,7 @@ npm test                                          # rules, bots, packaging
 npm run soak -- --games 1000                      # about 3 minutes on 4 cores
 npm run arena -- expert hard --games 400          # about 2 minutes on 4 cores
 node tests/e2e.cjs [screenshot folder] [--real]   # a whole match in Chromium, needs Playwright
+node tests/e2e-cases.cjs                          # rare situations, needs `npm start` running
 ```
 
 The browser test plays a complete match at 390 × 844 through the real buttons. It checks for errors, freezes, small tap targets and cards off screen, then a reload in mid-game, offline start and five other screen sizes. `--real` keeps the normal pauses. It runs in desktop Chromium emulating a phone, not on a real iPhone or Android device.
